@@ -43,7 +43,6 @@ app.post('/api/dinamico', upload.none(), (req, res) => {
     // req.body almacena cualquier estructura de datos enviada
     const datosRecibidos = req.body; 
     const llaves = Object.keys(datosRecibidos);
-
     // Validación si llega vacío
     if (llaves.length === 0) {
         return res.status(400).json({ 
@@ -69,11 +68,17 @@ app.post('/api/dinamico', upload.none(), (req, res) => {
 
 // Endpoint para consultar estado de pedido
 app.get('/pedido/1', (req, res) => {
+    console.log('user request server');
     res.json({
         "status": "en traslado",
         "destino": "pachuca",
         "client": "Carlos"
     });
+});
+
+app.get('/', (req, res) => {
+    console.log('User visit server');
+    res.send('Servidor Express activo y listo para recibir peticiones.');
 });
 
 app.listen(PORT, () => {
